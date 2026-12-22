@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — clube de comida</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ===== Header ===== -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../in_cio_clube_de_comida/code.html" class="font-headline text-headline-md text-light-on-surface tracking-tight flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-secondary text-headline-md" aria-hidden="true">restaurant</span>
+          <span data-design-text-token="headline-md">clube de <em class="italic text-light-primary">comida</em></span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../in_cio_clube_de_comida/code.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1">
+            <span data-design-text-token="label-lg">Início</span>
+          </a>
+          <a href="code.html" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1">
+            <span data-design-text-token="label-lg">Menu</span>
+          </a>
+          <a href="../sobre_n_s_clube_de_comida/code.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1">
+            <span data-design-text-token="label-lg">Sobre nós</span>
+          </a>
+          <a href="../contacto_clube_de_comida/code.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1">
+            <span data-design-text-token="label-lg">Reservas e Contacto</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" hidden aria-label="Navegação móvel" class="md:hidden border-t border-light-outline-variant bg-light-surface-container-low px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="../in_cio_clube_de_comida/code.html" class="font-label text-label-lg text-light-on-surface-variant py-2">Início</a>
+        <a href="code.html" class="font-label text-label-lg text-light-primary py-2">Menu</a>
+        <a href="../sobre_n_s_clube_de_comida/code.html" class="font-label text-label-lg text-light-on-surface-variant py-2">Sobre nós</a>
+        <a href="../contacto_clube_de_comida/code.html" class="font-label text-label-lg text-light-on-surface-variant py-2">Reservas e Contacto</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <section aria-labelledby="menu-title" class="py-section">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col gap-gutter-md max-w-2xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">A carta</span>
+            <h1 id="menu-title" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">
+              O nosso menu
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Escolhe a categoria e deixa o apetite decidir. Tudo feito na hora, com ingredientes da época.
+            </p>
+          </div>
+
+          <!-- Filtros de categoria -->
+          <div role="group" aria-label="Filtrar por categoria" class="flex flex-wrap items-center gap-gutter-sm" id="menu-filters">
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-filter="Todos" aria-pressed="true" type="button" class="inline-flex items-center rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Todos (21)</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="Pratos do dia" aria-pressed="false" type="button" class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:border-light-primary">
+              <span data-design-text-token="label-lg">Pratos do dia (7)</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="Entradas" aria-pressed="false" type="button" class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:border-light-primary">
+              <span data-design-text-token="label-lg">Entradas (2)</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="Pratos principais" aria-pressed="false" type="button" class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:border-light-primary">
+              <span data-design-text-token="label-lg">Pratos principais (4)</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="Sobremesas" aria-pressed="false" type="button" class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:border-light-primary">
+              <span data-design-text-token="label-lg">Sobremesas (2)</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="Bebidas" aria-pressed="false" type="button" class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:border-light-primary">
+              <span data-design-text-token="label-lg">Bebidas (6)</span>
+            </button>
+          </div>
+
+          <!-- Grelha de pratos -->
+          <div id="menu-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Pratos do dia" data-day="0" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="relative aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-light-on-surface-variant" aria-hidden="true">
+                  <span class="material-symbols-outlined text-headline-md">restaurant</span>
+                  <span class="font-label text-label-sm uppercase">Foto em breve</span>
+                </div>
+                <img src="images/image_3.png" alt="Calulu de peixe" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary" data-card-label>Domingo</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">4.200 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Calulu de peixe</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Peixe seco e fresco, quiabos e folhas de batata-doce. Vem com funge.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Calulu de peixe" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Pratos do dia" data-day="1" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="relative aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-light-on-surface-variant" aria-hidden="true">
+                  <span class="material-symbols-outlined text-headline-md">restaurant</span>
+                  <span class="font-label text-label-sm uppercase">Foto em breve</span>
+                </div>
+                <img src="images/sopa-de-legumes_1.jpg" alt="Sopa" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary" data-card-label>Segunda-feira</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">2.700 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Sopa</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">A sopa caseira do dia, quentinha e feita na hora.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Sopa" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Pratos do dia" data-day="2" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="relative aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-light-on-surface-variant" aria-hidden="true">
+                  <span class="material-symbols-outlined text-headline-md">restaurant</span>
+                  <span class="font-label text-label-sm uppercase">Foto em breve</span>
+                </div>
+                <img src="images/arroz-de-pato.jpg" alt="Arroz de pato" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary" data-card-label>Terça-feira</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">4.000 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Arroz de pato</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Arroz cozinhado no caldo do pato, com pato desfiado e gratinado no forno.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Arroz de pato" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Pratos do dia" data-day="3" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="relative aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-light-on-surface-variant" aria-hidden="true">
+                  <span class="material-symbols-outlined text-headline-md">restaurant</span>
+                  <span class="font-label text-label-sm uppercase">Foto em breve</span>
+                </div>
+                <img src="images/cozido.jpg" alt="Cozido" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary" data-card-label>Quarta-feira</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">4.500 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Cozido</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cozido caseiro com carnes, enchidos e legumes cozinhados com calma.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Cozido" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Pratos do dia" data-day="4" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="relative aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-light-on-surface-variant" aria-hidden="true">
+                  <span class="material-symbols-outlined text-headline-md">restaurant</span>
+                  <span class="font-label text-label-sm uppercase">Foto em breve</span>
+                </div>
+                <img src="images/funge-com-fumbua.jpg" alt="Funge com fumbua, catato e makayabo" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary" data-card-label>Quinta-feira</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">4.800 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Funge com fumbua, catato e makayabo</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Funge acompanhado de fumbua, catato e makayabo: sabores tradicionais de Angola.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Funge com fumbua, catato e makayabo" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Pratos do dia" data-day="5" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="relative aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-light-on-surface-variant" aria-hidden="true">
+                  <span class="material-symbols-outlined text-headline-md">restaurant</span>
+                  <span class="font-label text-label-sm uppercase">Foto em breve</span>
+                </div>
+                <img src="images/bitoque-de-frango.jpg" alt="Arroz com feijão e frango com batatas (bitoque)" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary" data-card-label>Sexta-feira</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">3.500 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Arroz com feijão e frango com batatas (bitoque)</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Arroz com feijão, frango e batatas, ao estilo bitoque.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Arroz com feijão e frango com batatas (bitoque)" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Pratos do dia" data-day="6" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="relative aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-light-on-surface-variant" aria-hidden="true">
+                  <span class="material-symbols-outlined text-headline-md">restaurant</span>
+                  <span class="font-label text-label-sm uppercase">Foto em breve</span>
+                </div>
+                <img src="images/churrasco-da-casa.jpg" alt="Churrasco da casa" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary" data-card-label>Sábado</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">4.800 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Churrasco da casa</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">O churrasco da casa, grelhado na hora.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Churrasco da casa" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Entradas" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <img src="images/pasteis-de-bacalhau.jpg" alt="Pastéis de bacalhau" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Entradas</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">1.800 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Pastéis de bacalhau</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Crocantes por fora, macios por dentro, com molho de piri-piri da casa.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Pastéis de bacalhau" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Entradas" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <img src="images/salada-de-manga-e-camarao.jpg" alt="Salada de manga e camarão" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Entradas</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">2.400 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Salada de manga e camarão</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Camarão salteado, manga madura, coentros e limão.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Salada de manga e camarão" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Pratos principais" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <img src="images/image_3.png" alt="Calulu de peixe" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Pratos principais</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">4.200 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Calulu de peixe</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Peixe seco e fresco, quiabos e folhas de batata-doce. Vem com funge.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Calulu de peixe" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Pratos principais" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <img src="images/image_4.png" alt="Bife do clube" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Pratos principais</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">4.800 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Bife do clube</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Lombo grelhado, molho de cogumelos e batata-doce assada.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Bife do clube" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Pratos principais" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <img src="images/bitoque-de-frango.jpg" alt="Bitoque de frango" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Pratos principais</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">3.500 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Bitoque de frango</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Peito de frango grelhado, com arroz, feijão, batata frita e salada.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Bitoque de frango" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Pratos principais" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="relative aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-light-on-surface-variant" aria-hidden="true">
+                  <span class="material-symbols-outlined text-headline-md">restaurant</span>
+                  <span class="font-label text-label-sm uppercase">Foto em breve</span>
+                </div>
+                <img src="images/arroz-de-pato.jpg" alt="Arroz de pato" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary" data-card-label>Pratos principais</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">4.000 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Arroz de pato</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Arroz cozinhado no caldo do pato, com pato desfiado e gratinado no forno.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Arroz de pato" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Sobremesas" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <img src="images/mousse-de-maracuja_1.jpg" alt="Mousse de maracujá" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Sobremesas</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">1.600 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Mousse de maracujá</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Leve, fresca e com a acidez certa.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Mousse de maracujá" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Sobremesas" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-light-primary">
+              <div class="aspect-[4/3] bg-light-surface-container-high overflow-hidden">
+                <img src="images/bolo-de-ginguba.jpg" alt="Bolo de ginguba quente" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Sobremesas</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">1.900 Kz</span>
+                </header>
+                <h2 data-design-text-token="title-lg" class="font-headline text-headline-md text-light-on-surface">Bolo de ginguba quente</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Com gelado de baunilha a derreter por cima.</p>
+                <footer class="mt-auto pt-gutter-md">
+                  <button data-order-dish="Bolo de ginguba quente" type="button" class="w-full inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary bg-transparent px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-lg">Pedir este prato</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Bebidas (categoria separada dos pratos) -->
+          <section id="drinks-section" aria-labelledby="drinks-title" class="flex flex-col gap-gutter-lg border-t border-light-outline-variant pt-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Para acompanhar</span>
+              <h2 id="drinks-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Bebidas</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Bebidas" class="flex items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg transition-colors duration-state-change hover:border-light-primary">
+              <span class="material-symbols-outlined text-headline-md text-light-secondary shrink-0" aria-hidden="true">water_drop</span>
+              <div class="flex-1 min-w-0">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Água mineral</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Garrafa 50 cl, natural.</p>
+              </div>
+              <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">500 Kz</span>
+                <button data-order-dish="Água mineral" type="button" class="inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary px-gutter-md py-1.5 font-label text-label-sm hover:bg-light-surface-variant">Pedir</button>
+              </div>
+            </article>
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Bebidas" class="flex items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg transition-colors duration-state-change hover:border-light-primary">
+              <span class="material-symbols-outlined text-headline-md text-light-secondary shrink-0" aria-hidden="true">local_drink</span>
+              <div class="flex-1 min-w-0">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Refrigerante</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Lata 33 cl, vários sabores.</p>
+              </div>
+              <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">700 Kz</span>
+                <button data-order-dish="Refrigerante" type="button" class="inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary px-gutter-md py-1.5 font-label text-label-sm hover:bg-light-surface-variant">Pedir</button>
+              </div>
+            </article>
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Bebidas" class="flex items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg transition-colors duration-state-change hover:border-light-primary">
+              <span class="material-symbols-outlined text-headline-md text-light-secondary shrink-0" aria-hidden="true">nutrition</span>
+              <div class="flex-1 min-w-0">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Sumo natural</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Maracujá ou manga, feito na hora.</p>
+              </div>
+              <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">1.200 Kz</span>
+                <button data-order-dish="Sumo natural" type="button" class="inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary px-gutter-md py-1.5 font-label text-label-sm hover:bg-light-surface-variant">Pedir</button>
+              </div>
+            </article>
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Bebidas" class="flex items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg transition-colors duration-state-change hover:border-light-primary">
+              <span class="material-symbols-outlined text-headline-md text-light-secondary shrink-0" aria-hidden="true">sports_bar</span>
+              <div class="flex-1 min-w-0">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Cerveja Cuca</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Garrafa bem gelada.</p>
+              </div>
+              <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">900 Kz</span>
+                <button data-order-dish="Cerveja Cuca" type="button" class="inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary px-gutter-md py-1.5 font-label text-label-sm hover:bg-light-surface-variant">Pedir</button>
+              </div>
+            </article>
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Bebidas" class="flex items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg transition-colors duration-state-change hover:border-light-primary">
+              <span class="material-symbols-outlined text-headline-md text-light-secondary shrink-0" aria-hidden="true">wine_bar</span>
+              <div class="flex-1 min-w-0">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Vinho da casa</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Copo de tinto ou branco.</p>
+              </div>
+              <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">1.800 Kz</span>
+                <button data-order-dish="Vinho da casa" type="button" class="inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary px-gutter-md py-1.5 font-label text-label-sm hover:bg-light-surface-variant">Pedir</button>
+              </div>
+            </article>
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Bebidas" class="flex items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg transition-colors duration-state-change hover:border-light-primary">
+              <span class="material-symbols-outlined text-headline-md text-light-secondary shrink-0" aria-hidden="true">coffee</span>
+              <div class="flex-1 min-w-0">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Café</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Expresso quente.</p>
+              </div>
+              <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary">400 Kz</span>
+                <button data-order-dish="Café" type="button" class="inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary px-gutter-md py-1.5 font-label text-label-sm hover:bg-light-surface-variant">Pedir</button>
+              </div>
+            </article>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="bg-light-surface-container border-t border-light-outline-variant py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Sobre</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              clube de comida — pratos principais. Um restaurante moderno em Luanda que existe para satisfazer quem se senta à nossa mesa.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Links</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="../in_cio_clube_de_comida/code.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">Início</a></li>
+              <li><a href="code.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">Menu</a></li>
+              <li><a href="../sobre_n_s_clube_de_comida/code.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">Sobre nós</a></li>
+              <li><a href="../contacto_clube_de_comida/code.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">Contacto</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Contacto</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Rua Rainha Ginga, 120<br>Luanda, Angola<br>+244 924 381 534
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Redes Sociais</h3>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="#instagram" aria-label="Instagram" class="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary inline-flex items-center justify-center hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+              </a>
+              <a href="#facebook" aria-label="Facebook" class="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary inline-flex items-center justify-center hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+              </a>
+              <a href="../contacto_clube_de_comida/code.html" aria-label="Reservas por mensagem" class="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary inline-flex items-center justify-center hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">© 2026 clube de comida. Todos os direitos reservados.</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ter–Dom · 12h00–23h00</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ===== Modal de Reserva / Pedido ===== -->
+  <div id="reserve-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">clube de comida · Luanda</span>
+          <h2 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Reservar mesa ou pedir prato</h2>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Fechar janela" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="reserve-form" novalidate class="flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="res-nome" class="font-label text-label-lg text-light-on-surface">Nome</label>
+            <input id="res-nome" name="nome" type="text" required placeholder="O teu nome" class="rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-2.5 font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+            <p id="err-nome" class="font-body text-body-md text-light-error" hidden>Diz-nos o teu nome (mínimo 2 letras).</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="res-tel" class="font-label text-label-lg text-light-on-surface">Telefone</label>
+            <input id="res-tel" name="tel" type="tel" required placeholder="+244 923 000 000" class="rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-2.5 font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+            <p id="err-tel" class="font-body text-body-md text-light-error" hidden>Mínimo 9 dígitos.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs sm:col-span-1">
+            <label for="res-data" class="font-label text-label-lg text-light-on-surface">Data</label>
+            <input id="res-data" name="data" type="date" required class="rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-2.5 font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+            <p id="err-data" class="font-body text-body-md text-light-error" hidden>Escolhe uma data.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs sm:col-span-1">
+            <label for="res-pessoas" class="font-label text-label-lg text-light-on-surface">Pessoas</label>
+            <select id="res-pessoas" name="pessoas" class="rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-2.5 font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+              <option value="1">1 pessoa</option>
+              <option value="2">2 pessoas</option>
+              <option value="4">4 pessoas</option>
+              <option value="6">6 pessoas</option>
+              <option value="8+">Grupo (8+)</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs sm:col-span-1">
+            <label for="res-hora" class="font-label text-label-lg text-light-on-surface">Hora</label>
+            <select id="res-hora" name="hora" class="rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-2.5 font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+              <option value="12:30">12:30</option>
+              <option value="13:30">13:30</option>
+              <option value="19:00">19:00</option>
+              <option value="20:00">20:00 (Lotado)</option>
+              <option value="21:00">21:00</option>
+              <option value="22:00">22:00 (Lotado)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="res-unavailable" hidden role="alert" class="rounded-md bg-light-error-container border border-light-error p-gutter-md flex items-start gap-gutter-sm text-light-on-error-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_busy</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reserva indisponível para esta hora</span>
+            <p id="res-unavailable-msg" data-design-text-token="body-md" class="font-body text-body-md">
+              Este horário já está completo. Escolhe outro horário disponível (ex.: 19:00 ou 21:00).
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="res-msg" class="font-label text-label-lg text-light-on-surface">Pedido ou nota</label>
+          <textarea id="res-msg" name="msg" rows="3" required placeholder="Indica o prato ou alguma preferência para a mesa." class="rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-2.5 font-body text-body-md focus:border-light-primary focus:ring-light-primary"></textarea>
+          <p id="err-msg" class="font-body text-body-md text-light-error" hidden>Escreve uma nota com pelo menos 10 caracteres.</p>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="cancel-modal-btn" type="button" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant text-light-on-surface px-gutter-lg py-2.5 font-label text-label-lg hover:bg-light-surface-variant">Cancelar</button>
+          <button type="submit" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-lg hover:bg-light-primary-container">Confirmar pedido</button>
+        </div>
+      </form>
+
+      <div id="reserve-success" hidden role="status" class="rounded-md bg-light-surface-variant border border-light-primary p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md">O seu pedido está a ser processado</h3>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Obrigado! Quando confirmarmos o teu pedido, recebes aqui uma notificação com o código QR. Mantém o site aberto num separador (ou volta a abri-lo neste navegador).</p>
+        <div class="pt-gutter-xs">
+          <button id="done-modal-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2 font-label text-label-lg">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/qrcode.js"></script>
+  <script src="../assets/confirmacao.js"></script>
+  <script src="reservas.js"></script>
+  <script src="script.js"></script>
+
+
+</body></html>
